@@ -14,3 +14,9 @@ signing.json
 test-run/
 log.txt
 log.old.txt
+
+# Linux port
+__pycache__/
+/linux/pkg/
+/linux/src/
+*.pkg.tar.*

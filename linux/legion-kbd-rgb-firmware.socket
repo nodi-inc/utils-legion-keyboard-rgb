@@ -1,0 +1,11 @@
+[Unit]
+Description=Legion keyboard firmware lighting mode
+
+[Socket]
+ListenStream=/run/legion-kbd-rgb-firmware.sock
+SocketMode=0666
+Accept=yes
+MaxConnections=4
+
+[Install]
+WantedBy=sockets.target

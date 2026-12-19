@@ -1,0 +1,28 @@
+# Builds from this checkout: run `makepkg -si` in this directory.
+pkgname=legion-kbd-rgb
+pkgver=1.1.2
+pkgrel=6
+pkgdesc="Keyboard backlight control for Lenovo Legion laptops with a HID LampArray keyboard"
+arch=(any)
+url="https://github.com/nodi-inc/utils-legion-keyboard-rgb"
+license=(MIT)
+depends=(python pyside6 layer-shell-qt noto-fonts)
+
+check() {
+  cd "$startdir"
+  PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tests -t .
+}
+
+package() {
+  cd "$startdir"
+  local lib="$pkgdir/usr/lib/$pkgname"
+  install -Dm755 legion-kbd-rgb "$lib/legion-kbd-rgb"
+  install -Dm644 -t "$lib/legion_kbd_rgb" legion_kbd_rgb/*.{py,qml,png}
+  python -m compileall -q -s "$pkgdir" -p / "$lib/legion_kbd_rgb"
+  install -d "$pkgdir/usr/bin"
+  ln -s "/usr/lib/$pkgname/legion-kbd-rgb" "$pkgdir/usr/bin/legion-kbd-rgb"
+  install -Dm644 -t "$pkgdir/usr/lib/systemd/user" legion-kbd-rgb.service
+  install -Dm644 -t "$pkgdir/usr/lib/systemd/system" legion-kbd-rgb-firmware.socket legion-kbd-rgb-firmware@.service
+  install -Dm644 -t "$pkgdir/usr/lib/udev/rules.d" 70-legion-kbd-rgb.rules
+  install -Dm644 ../LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

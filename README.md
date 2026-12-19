@@ -6,6 +6,8 @@ Removing Legion Space also stops **Fn+Space** from changing the keyboard RGB lig
 
 <p align="center"><img src="docs/osd-solid.png" alt="On-screen display in Solid mode" width="440"></p>
 
+**On Linux?** See the [CachyOS / Arch port](linux/README.md).
+
 ## How to use
 
 Everything is done with one hotkey, **Ctrl+Alt+B**. Each press shows a small on-screen display (OSD) near the bottom of the screen. The OSD is click-through, never takes focus, and fades out 2 seconds after your last key press.
